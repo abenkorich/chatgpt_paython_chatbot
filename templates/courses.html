@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Planning</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .day-column {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 200px;
+        }
+        .day-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--primary-color);
+        }
+        .course-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .course-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+        .course-title {
+            font-weight: 500;
+        }
+        .course-room {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+        
+        /* Modal for adding course */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 400px;
+            backdrop-filter: blur(20px);
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="back-btn-container">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span id="back-text">Dashboard</span>
+        </a>
+    </div>
+
+    <div class="glass-container" style="max-width: 1200px;">
+        <header>
+            <h1 id="page-title"><i class="fa-solid fa-calendar-alt"></i> Course Planning</h1>
+            <div style="margin-top: 10px;">
+                <button id="add-course-btn" class="lang-btn active">
+                    <i class="fa-solid fa-plus"></i> <span id="add-btn-text">Add Course</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="schedule-grid" id="schedule-grid">
+            <!-- Days will be generated here -->
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px;" id="modal-title">Add New Course</h2>
+            <div class="form-group">
+                <label id="lbl-day">Day</label>
+                <select id="course-day">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="lbl-time">Time</label>
+                <input type="time" id="course-time">
+            </div>
+            <div class="form-group">
+                <label id="lbl-name">Course Name</label>
+                <input type="text" id="course-name" placeholder="e.g. Mathematics">
+            </div>
+            <div class="form-group">
+                <label id="lbl-room">Room</label>
+                <input type="text" id="course-room" placeholder="e.g. 101">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button id="save-course-btn" class="lang-btn active" style="flex: 1;">Save</button>
+                <button id="cancel-course-btn" class="lang-btn" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/courses.js"></script>
+</body>
+</html>

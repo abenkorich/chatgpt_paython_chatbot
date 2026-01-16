@@ -1,0 +1,20 @@
+[
+    {
+        "day": "Monday",
+        "time": "09:00",
+        "course": "Mathematics",
+        "room": "101"
+    },
+    {
+        "day": "Tuesday",
+        "time": "10:30",
+        "course": "Physics",
+        "room": "Lab 2"
+    },
+    {
+        "day": "Wednesday",
+        "time": "14:00",
+        "course": "Computer Science",
+        "room": "204"
+    }
+]

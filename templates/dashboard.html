@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant Services</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <h1 id="welcome-text">Welcome to AI Assistant</h1>
+            <div class="lang-switcher">
+                <button onclick="setLanguage('en')" class="lang-btn active">EN</button>
+                <button onclick="setLanguage('fr')" class="lang-btn">FR</button>
+                <button onclick="setLanguage('ar')" class="lang-btn">AR</button>
+            </div>
+        </header>
+
+        <div class="services-grid">
+            <!-- Chat Service -->
+            <a href="/chat?lang=en" class="service-card" id="chat-link">
+                <div class="card-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3 id="chat-title">AI Chatbot</h3>
+                <p id="chat-desc">Interact with our advanced AI via voice and text.</p>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Course Planning Service -->
+            <a href="/courses?lang=en" class="service-card" id="course-link">
+                <div class="card-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 id="course-title">Course Planning</h3>
+                <p id="course-desc">Organize your schedule and plan your courses efficiently.</p>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Attendance Service -->
+            <a href="/attendance?lang=en" class="service-card" id="attendance-link">
+                <div class="card-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h3 id="attendance-title">Attendance Check</h3>
+                <p id="attendance-desc">Monitor student attendance and generate reports.</p>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                welcome: "Welcome to AI Assistant",
+                chatTitle: "AI Chatbot",
+                chatDesc: "Interact with our advanced AI via voice and text.",
+                courseTitle: "Course Planning",
+                courseDesc: "Organize your schedule and plan your courses efficiently.",
+                attendanceTitle: "Attendance Check",
+                attendanceDesc: "Monitor student attendance and generate reports.",
+                comingSoon: "Coming Soon"
+            },
+            fr: {
+                welcome: "Bienvenue sur l'Assistant IA",
+                chatTitle: "Chatbot IA",
+                chatDesc: "Interagissez avec notre IA avancée par voix et texte.",
+                courseTitle: "Planification des Cours",
+                courseDesc: "Organisez votre emploi du temps et planifiez vos cours efficacement.",
+                attendanceTitle: "Vérification de Présence",
+                attendanceDesc: "Surveillez l'assiduité des étudiants et générez des rapports.",
+                comingSoon: "Bientôt Disponible"
+            },
+            ar: {
+                welcome: "مرحباً بك في المساعد الذكي",
+                chatTitle: "المحادثة الذكية",
+                chatDesc: "تفاعل مع الذكاء الاصطناعي المتطور عبر الصوت والنص.",
+                courseTitle: "تخطيط الدورات",
+                courseDesc: "نظم جدولك وخطط لدوراتك بكفاءة.",
+                attendanceTitle: "متابعة الحضور",
+                attendanceDesc: "راقب حضور الطلاب وقم بإنشاء التقارير.",
+                comingSoon: "قريباً"
+            }
+        };
+
+        function setLanguage(lang) {
+            // Remove active class from buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            // Add active class to selected button
+            document.querySelector(`button[onclick="setLanguage('${lang}')"]`).classList.add('active');
+
+            // Update Text
+            document.getElementById('welcome-text').textContent = translations[lang].welcome;
+            
+            document.getElementById('chat-title').textContent = translations[lang].chatTitle;
+            document.getElementById('chat-desc').textContent = translations[lang].chatDesc;
+            
+            document.getElementById('course-title').textContent = translations[lang].courseTitle;
+            document.getElementById('course-desc').textContent = translations[lang].courseDesc;
+            
+            document.getElementById('attendance-title').textContent = translations[lang].attendanceTitle;
+            document.getElementById('attendance-desc').textContent = translations[lang].attendanceDesc;
+
+            document.getElementById('coming-soon').textContent = translations[lang].comingSoon;
+            document.getElementById('coming-soon-2').textContent = translations[lang].comingSoon;
+
+            // Handle RTL/LTR
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.body.classList.add('rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.body.classList.remove('rtl');
+            }
+
+            // Update Links
+            const qs = `?lang=${lang}`;
+            document.getElementById('chat-link').href = `/chat${qs}`;
+            document.getElementById('attendance-link').href = `/attendance${qs}`;
+            document.getElementById('course-link').href = `/courses${qs}`;
+
+            // Update URL
+            const newUrl = new URL(window.location);
+            newUrl.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', newUrl);
+        }
+
+        // Initialize with URL param or default to 'en'
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentLang = urlParams.get('lang') || 'en';
+        setLanguage(currentLang);
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="back-btn-container">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span id="back-text">Dashboard</span>
+        </a>
+    </div>
+
+    <div class="glass-container">
+        <header>
+            <h1 id="page-title"><i class="fa-solid fa-robot"></i> AI Companion <span id="current-lang" class="lang-badge">EN</span></h1>
+            <div class="status-indicator" id="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text" id="status-text">Ready</span>
+            </div>
+        </header>
+
+        <div class="chat-area" id="chat-area">
+            <div class="message bot-message" id="welcome-message">
+                Hello! I'm your AI assistant. You can type or speak to me.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <button id="record-btn" class="icon-btn" title="Hold to speak">
+                <i class="fa-solid fa-microphone"></i>
+                <div class="pulse-ring"></div>
+            </button>
+            <div class="text-input-wrapper">
+                <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
+            </div>
+            <button id="send-btn" class="icon-btn send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
