@@ -118,8 +118,8 @@
             document.getElementById('attendance-title').textContent = translations[lang].attendanceTitle;
             document.getElementById('attendance-desc').textContent = translations[lang].attendanceDesc;
 
-            document.getElementById('coming-soon').textContent = translations[lang].comingSoon;
-            document.getElementById('coming-soon-2').textContent = translations[lang].comingSoon;
+            //document.getElementById('coming-soon').textContent = translations[lang].comingSoon;
+            //document.getElementById('coming-soon-2').textContent = translations[lang].comingSoon;
 
             // Handle RTL/LTR
             if (lang === 'ar') {
@@ -132,9 +132,13 @@
 
             // Update Links
             const qs = `?lang=${lang}`;
+            console.log(qs);
             document.getElementById('chat-link').href = `/chat${qs}`;
+            console.log(document.getElementById('chat-link').href);
             document.getElementById('attendance-link').href = `/attendance${qs}`;
+            console.log(document.getElementById('attendance-link').href);
             document.getElementById('course-link').href = `/courses${qs}`;
+            console.log(document.getElementById('course-link').href);
 
             // Update URL
             const newUrl = new URL(window.location);
